@@ -1,0 +1,62 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: adhd-postgres
+
+    environment:
+      POSTGRES_DB: adhd_dialog_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1002197727
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  django:
+    build: ./django_backend
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - postgres
+
+  ai-service:
+    build: ./ai_service
+
+    ports:
+      - "7000:7000"
+
+    env_file:
+      - ./ai_service/.env
+
+  rasa:
+    build: ./backend
+
+    ports:
+      - "5005:5005"
+
+  rasa-actions:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.actions
+
+    ports:
+      - "5055:5055"
+
+  frontend:
+    build: ./frontend
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - django
+      - rasa
+      - ai-service
+
+volumes:
+  postgres_data:

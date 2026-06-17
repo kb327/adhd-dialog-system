@@ -1,0 +1,91 @@
+version: "3.1"
+
+stories:
+
+- story: test greeting
+  steps:
+  - user: |
+      hej
+    intent: greet
+  - action: utter_greet
+
+- story: test help
+  steps:
+  - user: |
+      co możesz zrobić
+    intent: ask_help
+  - action: utter_help
+
+- story: test start focus mode without duration
+  steps:
+  - user: |
+      rozpocznij tryb skupienia
+    intent: start_focus_mode
+  - action: action_start_focus_mode
+
+- story: test start focus mode with duration
+  steps:
+  - user: |
+      rozpocznij skupienie na 10 minut
+    intent: start_focus_mode
+    entities:
+      - duration: "10 minut"
+  - action: action_start_focus_mode
+
+- story: test choose duration
+  steps:
+  - user: |
+      15 minut
+    intent: choose_duration
+    entities:
+      - duration: "15 minut"
+  - action: action_start_focus_mode
+
+- story: test stop focus mode
+  steps:
+  - user: |
+      zatrzymaj timer
+    intent: stop_focus_mode
+  - action: action_stop_focus_mode
+
+- story: test change response style
+  steps:
+  - user: |
+      ustaw styl techniczny
+    intent: choose_response_style
+    entities:
+      - response_style: "techniczny"
+  - action: action_set_response_style
+
+- story: test show tasks
+  steps:
+  - user: |
+      pokaż zadania
+    intent: show_tasks
+  - action: action_show_tasks
+
+- story: test reminder
+  steps:
+  - user: |
+      przypomnij mi jutro o 16:00
+    intent: set_reminder
+    entities:
+      - date: "jutro"
+      - reminder_time: "16:00"
+  - action: utter_reminder_set
+
+- story: test progress
+  steps:
+  - user: |
+      zrobiłam 80%
+    intent: check_progress
+    entities:
+      - progress_value: "80%"
+  - action: utter_progress_checked
+
+- story: test goodbye
+  steps:
+  - user: |
+      do widzenia
+    intent: goodbye
+  - action: utter_goodbye

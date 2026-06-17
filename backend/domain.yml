@@ -1,0 +1,57 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - start_focus_mode
+  - choose_duration
+  - stop_focus_mode
+  - choose_response_style
+  - ask_help
+
+entities:
+  - duration
+  - response_style
+
+slots:
+
+  duration:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: duration
+
+  response_style:
+    type: text
+    initial_value: "nieformalny"
+    mappings:
+      - type: from_entity
+        entity: response_style
+
+responses:
+
+  utter_greet:
+    - text: "Cześć. Pomogę Ci organizować zadania i utrzymać skupienie."
+
+  utter_goodbye:
+    - text: "Do zobaczenia. Powodzenia w realizacji zadań."
+
+  utter_help:
+    - text: |
+        Mogę pomóc w obsłudze systemu:
+        • uruchomić tryb skupienia,
+        • zatrzymać tryb skupienia,
+        • zmienić styl odpowiedzi,
+        • korzystać z zadań i przypomnień przez panele po lewej stronie.
+
+        Na zwykłe pytania odpowiada moduł AI.
+
+actions:
+  - action_set_response_style
+  - action_start_focus_mode
+  - action_stop_focus_mode
+  - action_show_tasks
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

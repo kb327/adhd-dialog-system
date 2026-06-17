@@ -1,0 +1,127 @@
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - hej
+    - hejka
+    - cześć
+    - dzień dobry
+    - dobry wieczór
+    - witaj
+    - siema
+    - hello
+
+- intent: goodbye
+  examples: |
+    - pa
+    - do widzenia
+    - na razie
+    - do zobaczenia
+    - dobranoc
+    - bye
+    - kończę rozmowę
+
+- intent: start_focus_mode
+  examples: |
+    - rozpocznij tryb skupienia
+    - uruchom tryb skupienia
+    - włącz tryb skupienia
+    - zacznij tryb skupienia
+    - ustaw tryb skupienia
+    - rozpocznij skupienie
+    - włącz skupienie
+    - chcę się skupić
+    - chcę włączyć tryb skupienia
+    - chcę tryb skupienia
+    - pomóż mi się skupić
+    - focus mode
+    - start focus
+    - rozpocznij focus
+    - rozpocznij skupienie na [5 minut](duration)
+    - rozpocznij skupienie na [10 minut](duration)
+    - rozpocznij skupienie na [15 minut](duration)
+    - rozpocznij skupienie na [20 minut](duration)
+    - rozpocznij skupienie na [25 minut](duration)
+    - rozpocznij skupienie na [30 minut](duration)
+    - włącz tryb skupienia na [5 minut](duration)
+    - włącz tryb skupienia na [10 minut](duration)
+    - włącz tryb skupienia na [15 minut](duration)
+    - ustaw focus na [20 minut](duration)
+    - chcę pracować przez [25 minut](duration)
+    - ustaw skupienie na [30 minut](duration)
+
+- intent: choose_duration
+  examples: |
+    - [5](duration)
+    - [10](duration)
+    - [15](duration)
+    - [20](duration)
+    - [25](duration)
+    - [30](duration)
+    - [5 minut](duration)
+    - [10 minut](duration)
+    - [15 minut](duration)
+    - [20 minut](duration)
+    - [25 minut](duration)
+    - [30 minut](duration)
+    - wybieram [5 minut](duration)
+    - wybieram [10 minut](duration)
+    - wybieram [15 minut](duration)
+    - ustaw [20 minut](duration)
+    - niech będzie [25 minut](duration)
+    - chcę [30 minut](duration)
+
+- intent: stop_focus_mode
+  examples: |
+    - zatrzymaj tryb skupienia
+    - zatrzymaj skupienie
+    - wyłącz tryb skupienia
+    - wyłącz skupienie
+    - przerwij skupienie
+    - zakończ skupienie
+    - zakończ tryb skupienia
+    - stop focus
+    - koniec skupienia
+    - zatrzymaj timer
+    - wyłącz odliczanie
+    - zakończ sesję skupienia
+
+- intent: choose_response_style
+  examples: |
+    - ustaw styl [formalny](response_style)
+    - ustaw styl [nieformalny](response_style)
+    - chcę styl [formalny](response_style)
+    - chcę styl [nieformalny](response_style)
+    - zmień styl na [formalny](response_style)
+    - zmień styl na [nieformalny](response_style)
+    - odpowiadaj [formalnie](response_style)
+    - odpowiadaj [luźno](response_style)
+    - mów [formalnie](response_style)
+    - mów [nieformalnie](response_style)
+
+- intent: ask_help
+  examples: |
+    - pomoc
+    - pomocy
+    - co możesz zrobić
+    - jakie masz funkcje
+    - jakie mam opcje
+    - pokaż pomoc
+    - jak działa ten system
+    - co potrafisz
+
+- synonym: formalny
+  examples: |
+    - formalnie
+    - oficjalny
+    - oficjalnie
+
+- synonym: nieformalny
+  examples: |
+    - luźno
+    - luźny
+    - normalnie
+    - swobodnie
+    - nieformalnie

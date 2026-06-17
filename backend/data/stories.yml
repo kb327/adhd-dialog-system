@@ -1,0 +1,47 @@
+version: "3.1"
+
+stories:
+
+- story: greeting and help
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_help
+    - action: utter_help
+
+- story: ask for help
+  steps:
+    - intent: ask_help
+    - action: utter_help
+
+- story: start focus mode without duration
+  steps:
+    - intent: start_focus_mode
+    - action: action_start_focus_mode
+
+- story: choose focus duration
+  steps:
+    - intent: choose_duration
+    - action: action_start_focus_mode
+
+- story: start focus mode with duration
+  steps:
+    - intent: start_focus_mode
+      entities:
+        - duration: "10 minut"
+    - action: action_start_focus_mode
+
+- story: stop focus mode
+  steps:
+    - intent: stop_focus_mode
+    - action: action_stop_focus_mode
+
+- story: change response style
+  steps:
+    - intent: choose_response_style
+    - action: action_set_response_style
+
+- story: goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
